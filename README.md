@@ -41,6 +41,16 @@ Add the site to `ALLOWED_ORIGINS`, then paste:
 <script src="https://your-server/widget.js" data-title="Help" defer></script>
 ```
 
+Optional settings on the same tag:
+
+| Attribute | Example | What it does |
+|---|---|---|
+| `data-title` | `Northfield help` | Name at the top of the chat |
+| `data-accent` | `#7a1fa2` | Brand color, as a six-digit hex value |
+| `data-suggestions` | `Can I return an item?\|How long is delivery?` | Up to four starter questions, separated by a vertical bar |
+
+The chat uses the visitor's system font. To use the site's own, set `--support-chat-font` in the page's CSS.
+
 ## How it works
 
 | File | Job |

@@ -11,6 +11,7 @@ import httpx
 from fastapi import APIRouter, Depends, FastAPI, Header, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
 from answering import Answerer
@@ -138,6 +139,7 @@ def create_app(db: Database, admin_password: str, origins: list[str], api_key: s
     # ---- Pages ----
     app.get("/health")(lambda: {"ok": True})
     app.get("/widget.js", include_in_schema=False)(lambda: FileResponse(STATIC / "widget.js"))
+    app.mount("/assets", StaticFiles(directory=STATIC / "assets"), name="assets")
     app.get("/", include_in_schema=False)(lambda: FileResponse(STATIC / "store.html"))
     app.get("/admin", include_in_schema=False, dependencies=[Depends(admin)])(lambda: FileResponse(STATIC / "admin.html"))
     return app
